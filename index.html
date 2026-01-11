@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>カズトシ語翻訳</title>
+</head>
+<body>
+  <h2>カズトシ語翻訳ツール</h2>
+
+  <textarea id="input" rows="4" cols="40" placeholder="日本語を入力してにょ"></textarea>
+  <br><br>
+  <button onclick="translate()">翻訳するぞい</button>
+
+  <p>👉 結果：</p>
+  <div id="output"></div>
+
+  <script>
+    const wordDict = {
+      "ありがとう": "ありがちょ",
+      "無理": "むりむり",
+      "了解": "らてぃ",
+      "本当": "きゃす"
+    };
+
+    const endingDict = {
+      "です": "でしゅ",
+      "だよ": "だにょ",
+      "する": "すんちょ",
+      "した": "したわよん"
+    };
+
+    function translate() {
+      let text = document.getElementById("input").value;
+
+      for (let jp in wordDict) {
+        text = text.replaceAll(jp, wordDict[jp]);
+      }
+
+      for (let end in endingDict) {
+        if (text.endsWith(end)) {
+          text = text.slice(0, -end.length) + endingDict[end];
+        }
+      }
+
+      document.getElementById("output").innerText = text;
+    }
+  </script>
+</body>
+</html>
